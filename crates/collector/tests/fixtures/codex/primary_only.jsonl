@@ -1,0 +1,1 @@
+{"timestamp": "2026-01-01T09:00:00.000Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 1}, "note": "SECRET_CONVERSATION_MARKER"}, "rate_limits": {"primary": {"used_percent": 7, "window_minutes": 300, "resets_at": 1767261600}, "secondary": null, "plan_type": "plus"}}}

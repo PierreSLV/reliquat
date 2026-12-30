@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "_comment": "synthétique, d'après la doc, non observé : Claude Code, five_hour dont resets_at est déjà passé",
+  "five_hour": {
+    "used_percentage": 41.0,
+    "resets_at": 1768477800,
+    "captured_at": 1768471200
+  },
+  "seven_day": {
+    "used_percentage": 12.0,
+    "resets_at": 1768737600,
+    "captured_at": 1768478280
+  }
+}

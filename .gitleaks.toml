@@ -1,0 +1,12 @@
+# gitleaks configuration: default rules plus exclusion of build output.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Build output and generated publication tree (not source)"
+paths = [
+    '''(^|/)target/''',
+    '''(^|/)cleaned/''',
+    # Public checksums of the crates
+    '''flatpak/cargo-sources\.json$''',
+]

@@ -1,0 +1,23 @@
+{
+  "extra_root": true,
+  "models": [
+    {
+      "model": "zeta:1b",
+      "size": 100,
+      "future_field": {"a": 1},
+      "details": {"parameter_size": "", "quantization_level": ""},
+      "modified_at": "not a date"
+    },
+    {
+      "size": 999,
+      "digest": "0000000000000000000000000000000000000000000000000000000000000003"
+    },
+    {
+      "name": "alpha:latest",
+      "size": 200,
+      "remote_host": "example.invalid",
+      "details": {"parameter_size": "3B", "quantization_level": "Q4_0", "extra": 1},
+      "modified_at": "2026-02-01T00:00:00Z"
+    }
+  ]
+}

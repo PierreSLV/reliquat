@@ -1,0 +1,105 @@
+reliquat
+Licence du projet : GPL-3.0-or-later (voir LICENSE).
+
+Ce dépôt contient des fichiers tiers, listés ci-dessous.
+
+Icônes de fournisseurs (assets/providers/)
+------------------------------------------
+
+Source : Simple Icons, https://simpleicons.org
+         paquet npm officiel « simple-icons », https://www.npmjs.com/package/simple-icons
+         dépôt : https://github.com/simple-icons/simple-icons
+Version exacte du paquet : 16.38.0
+Archive : https://registry.npmjs.org/simple-icons/-/simple-icons-16.38.0.tgz
+Intégrité de l'archive (vérifiée au téléchargement, le 2026-11-16) :
+  sha512-B0Wws90eL0Fm65aH35CA8kM+7/Zzgsaytt0DndBx7VFm3+o9HurVIVRQZ1hvqqYYIyNJq7ycn3kQm2v2FhiWSQ==
+Licence des fichiers : CC0-1.0 (licence déclarée par le paquet simple-icons).
+
+Fichiers repris tels quels, sans aucune modification :
+
+  assets/providers/claude.svg
+    origine : icons/claude.svg du paquet (titre « Claude », slug « claude »)
+    sha256  : 2d6fda79eb18ddccca35b799eeb3cece0dfabc22520ce3b10abd25668df9fa93
+
+  assets/providers/ollama.svg
+    origine : icons/ollama.svg du paquet (titre « Ollama », slug « ollama »)
+    sha256  : 9c62bf0159ee96c8b58c86a732f33b002b4b3bb165ec86e8ecca51ad6a82dab6
+
+  assets/providers/githubcopilot.svg
+    origine : icons/githubcopilot.svg du dépôt, tag 16.38.0 (titre « GitHub Copilot », slug « githubcopilot »)
+    sha256  : c72c1e0018e84b3128c5a1ac43ec2be135ac6ec4eb9c0ea18ed76416d23f2af3
+    licence : MIT (déclarée dans data/simple-icons.json) ; source indiquée :
+              https://primer.style/foundations/icons/copilot-24 (texte ci-dessous)
+
+  assets/providers/lmstudio.svg
+    origine : icons/lmstudio.svg du dépôt, tag 16.38.0 (titre « LM Studio », slug « lmstudio »)
+    sha256  : 16e14708a6ecd687e33700b6e9d47e2e60800407d7f995610871603ddbe3816c
+    licence : aucune indication particulière dans data/simple-icons.json ; source
+              indiquée : https://files.lmstudio.ai/lmstudio_icon2.svg
+
+  assets/providers/openrouter.svg
+    origine : icons/openrouter.svg du dépôt, tag 16.38.0 (titre « OpenRouter », slug « openrouter »)
+    sha256  : 9148696e3a06d23e8fe2b743ebd3ee1173354dbd7b58d33d1ca6a40ee0018d53
+    licence : aucune indication particulière dans data/simple-icons.json ; source
+              indiquée : https://openrouter.ai
+
+  Ces trois fichiers ont été repris par git depuis le dépôt (tag 16.38.0, commit
+  74fa843c81f86d7fe28fe54b6f206efb3104af13). Les fichiers claude.svg et
+  ollama.svg de ce tag sont identiques à ceux du paquet.
+
+  assets/providers/openai.svg
+    Symbole OpenAI (Blossom), extrait de https://openai.com/favicon.svg
+    Tracé vectoriel inchangé, centré dans un cadre carré sans le fond du favicon.
+    Marque et dessin OpenAI, hors licence Simple Icons.
+    https://openai.com/brand/
+
+Précision : le projet Simple Icons indique dans son fichier DISCLAIMER.md que
+la licence CC0 du projet n'implique pas que chaque icône soit elle-même sous
+CC0, et renvoie aux données de licence de chaque icône. Dans la version
+16.38.0, les entrées « Claude » et « Ollama » des données du paquet ne portent
+aucune indication de licence particulière.
+
+  assets/providers/antigravity.svg
+    Symbole Google Antigravity en une couleur, page presse officielle :
+    https://antigravity.google/press
+    origine : https://antigravity.google/assets/brand/logos/antigravity-symbol-one-color.svg
+              (relevé le 2026-12-30)
+    sha256  : b647daaf2b074ecb05b552e7cc3bd60f6dbf8311f8b9e29a91b916295d24ff5e
+    Fichier inchangé. Marque et dessin Google, hors licence Simple Icons. La
+    page presse n'affiche pas de conditions propres ; les règles générales de
+    Google demandent une approbation pour ses icônes de produits. Aucune n'a
+    été demandée à ce jour.
+
+Licence MIT de l'icône GitHub Copilot (fichier LICENSE du dépôt
+https://github.com/primer/octicons, commit 29e4a4b83fd280f6bb05ac903e5ea36aa80001b7,
+d'où vient le symbole Primer « copilot ») :
+
+    MIT License
+
+    Copyright (c) 2026 GitHub Inc.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+Les logos sont des marques de leurs propriétaires respectifs, utilisés
+uniquement pour identifier les services, sans affiliation ni parrainage ; les
+retirer est possible en supprimant assets/providers/.
+
+Le projet se compile sans ce dossier : l'applet n'affiche alors aucune icône
+de fournisseur, sauf celles que l'utilisateur fournit lui-même dans
+~/.local/share/reliquat/icons/.

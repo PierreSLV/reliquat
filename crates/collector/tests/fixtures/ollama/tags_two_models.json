@@ -1,0 +1,32 @@
+{
+  "models": [
+    {
+      "name": "qwen4:0.5b",
+      "model": "qwen4:0.5b",
+      "modified_at": "2026-01-10T14:30:00.123456789+02:00",
+      "size": 400000000,
+      "digest": "0000000000000000000000000000000000000000000000000000000000000002",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen",
+        "families": ["qwen"],
+        "parameter_size": "0.5B",
+        "quantization_level": "Q8_0"
+      }
+    },
+    {
+      "name": "gemma4:latest",
+      "model": "gemma4:latest",
+      "modified_at": "2026-01-05T08:00:00Z",
+      "size": 5000000000,
+      "digest": "0000000000000000000000000000000000000000000000000000000000000001",
+      "details": {
+        "format": "gguf",
+        "family": "gemma",
+        "parameter_size": "8.0B",
+        "quantization_level": "Q4_K_M"
+      }
+    }
+  ]
+}

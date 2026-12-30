@@ -1,0 +1,210 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Claude Code status line helper for reliquat.
+# Reads the status line JSON on stdin, and stores the subscription rate limits
+# (five_hour / seven_day) in $XDG_CACHE_HOME/reliquat/rate_limits.json
+# (atomic write, mode 600). It then prints a status line, or runs the command
+# registered in $XDG_CONFIG_HOME/reliquat/statusline-chain if any.
+# No network access of any kind. Requires: jq. Run with --help for usage.
+
+set -u
+
+SELF_NAME="reliquat-statusline"
+CACHE_FILE="${XDG_CACHE_HOME:-$HOME/.cache}/reliquat/rate_limits.json"
+CHAIN_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/reliquat/statusline-chain"
+
+usage() {
+  cat <<USAGE
+Usage: $SELF_NAME [--setup | --help]
+
+Without argument: Claude Code status line command (JSON on stdin).
+  Saves rate limits to the cache file, then prints the status line
+  (or runs the chained command from the statusline-chain file).
+--setup  Show how to enable this script in Claude Code settings.json
+         (never modifies settings.json; saves an existing statusLine
+         command in the chain file so that it keeps working).
+--help   Show this help.
+USAGE
+}
+
+# First non-empty line not starting with '#', trimmed. Empty if none.
+read_chain_command() {
+  local file=$1 line
+  [[ -r $file ]] || return 0
+  while IFS= read -r line || [[ -n $line ]]; do
+    line="${line#"${line%%[![:space:]]*}"}"
+    line="${line%"${line##*[![:space:]]}"}"
+    [[ -z $line || $line == \#* ]] && continue
+    printf '%s' "$line"
+    return 0
+  done <"$file"
+}
+
+# Temporary file being written, removed if the script is interrupted: Claude
+# Code terminates a status line command that is still running when a new
+# update arrives.
+PENDING_TMP=""
+cleanup() {
+  [[ -n $PENDING_TMP ]] && rm -f -- "$PENDING_TMP"
+}
+trap cleanup EXIT
+trap 'exit 143' TERM
+trap 'exit 130' INT
+
+# Atomic write of "$2" (plus newline) to file "$1", mode 600.
+atomic_write() {
+  local file=$1 content=$2 dir
+  dir=$(dirname -- "$file")
+  mkdir -p -- "$dir" 2>/dev/null || return 1
+  PENDING_TMP=$(mktemp "$dir/.tmp.XXXXXX" 2>/dev/null) || return 1
+  if printf '%s\n' "$content" >"$PENDING_TMP" 2>/dev/null &&
+    chmod 600 "$PENDING_TMP" 2>/dev/null &&
+    mv -f -- "$PENDING_TMP" "$file" 2>/dev/null; then
+    PENDING_TMP=""
+    return 0
+  fi
+  rm -f -- "$PENDING_TMP"
+  PENDING_TMP=""
+  return 1
+}
+
+do_setup() {
+  if ! command -v jq >/dev/null 2>&1; then
+    echo "$SELF_NAME: jq is required (not found in PATH)" >&2
+    exit 1
+  fi
+  local self settings cmd has_sl existing
+  self=$(readlink -f -- "${BASH_SOURCE[0]}")
+  # In a Flatpak, the resolved path holds a commit and breaks on update.
+  if [[ $self =~ ^(.*/app/io\.github\.PierreSLV\.Reliquat)/[^/]+/[^/]+/[^/]+/files/(.*)$ ]]; then
+    self="${BASH_REMATCH[1]}/current/active/files/${BASH_REMATCH[2]}"
+  fi
+  settings="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json"
+  cmd="" has_sl=0
+  if [[ -f $settings ]]; then
+    if ! cmd=$(jq -r '(.statusLine | objects | .command | strings) // empty' "$settings" 2>/dev/null); then
+      echo "$SELF_NAME: cannot parse $settings as JSON" >&2
+      exit 1
+    fi
+    jq -e '.statusLine != null' "$settings" >/dev/null 2>&1 && has_sl=1
+  fi
+
+  if [[ -z $cmd ]]; then
+    echo "No statusLine command found in $settings."
+    echo "Add this block to $settings:"
+    echo
+    printf '  "statusLine": {"type": "command", "command": "%s"}\n' "$self"
+    if ((has_sl)); then
+      echo
+      echo "(A statusLine entry without a command exists: replace it with the block above.)"
+    fi
+  elif [[ $cmd == *"$SELF_NAME"* ]]; then
+    echo "statusLine.command already uses $SELF_NAME: nothing to do."
+    if [[ -f $CHAIN_FILE ]]; then
+      echo "Chain file $CHAIN_FILE contains:"
+      cat -- "$CHAIN_FILE"
+    else
+      echo "No chain file ($CHAIN_FILE)."
+    fi
+  else
+    echo "Existing statusLine command found in $settings:"
+    echo "  $cmd"
+    existing=$(read_chain_command "$CHAIN_FILE")
+    if [[ -z $existing ]]; then
+      if atomic_write "$CHAIN_FILE" "$cmd"; then
+        echo "Saved it to $CHAIN_FILE; it will be run after the rate limits capture."
+      else
+        echo "$SELF_NAME: could not write $CHAIN_FILE" >&2
+        exit 1
+      fi
+    elif [[ $existing == "$cmd" ]]; then
+      echo "Already saved in $CHAIN_FILE; it will be run after the rate limits capture."
+    else
+      echo "WARNING: $CHAIN_FILE already exists with a different command, NOT overwritten:"
+      echo "  $existing"
+      echo "Edit that file by hand if you want to chain the command above instead."
+    fi
+    echo
+    echo "Change to make by hand in $settings (key statusLine.command only):"
+    echo "  before: \"command\": \"$cmd\""
+    echo "  after:  \"command\": \"$self\""
+  fi
+
+  echo
+  echo "To undo: put the previous command back in statusLine.command of $settings,"
+  echo "then delete $CHAIN_FILE and the directory $(dirname -- "$CACHE_FILE")."
+  exit 0
+}
+
+# jq program: merges incoming rate limits with the stored cache ($old).
+# Last valid reading wins: a valid incoming window replaces the stored one
+# (whatever its values or reset time); an invalid one keeps the stored window.
+# Prints the new cache (compact) only if the input has at least one valid window.
+MERGE_JQ='
+def ok: type == "object" and (.used_percentage | type) == "number" and (.resets_at | type) == "number";
+def take(n): {used_percentage: n.used_percentage, resets_at: n.resets_at, captured_at: $now};
+def merge(n; s):
+  if (n | ok) then take(n) else s end;
+(if type == "object" and (.rate_limits | type) == "object" then .rate_limits else {} end) as $rl
+| ($old | try fromjson catch null) as $o
+| (if ($o | type) == "object" and $o.version == 1 then $o else {} end) as $s
+| if ([$rl.five_hour, $rl.seven_day] | map(ok) | any) then
+    {version: 1}
+    + (merge($rl.five_hour; $s.five_hour) as $f | if ($f | ok) then {five_hour: $f} else {} end)
+    + (merge($rl.seven_day; $s.seven_day) as $d | if ($d | ok) then {seven_day: $d} else {} end)
+  else empty end
+'
+
+capture() {
+  local input=$1 old="" out now
+  [[ -r $CACHE_FILE ]] && old=$(cat -- "$CACHE_FILE" 2>/dev/null)
+  printf -v now '%(%s)T' -1
+  out=$(printf '%s' "$input" | jq -c --arg old "$old" --argjson now "$now" "$MERGE_JQ" 2>/dev/null) || return 1
+  [[ -n $out ]] || return 0
+  [[ $out == "$old" ]] && return 0
+  atomic_write "$CACHE_FILE" "$out"
+}
+
+main() {
+  local input chain
+  input=$(cat; printf x)
+  input=${input%x}
+
+  if command -v jq >/dev/null 2>&1; then
+    capture "$input" >/dev/null 2>&1 || true
+  fi
+
+  chain=$(read_chain_command "$CHAIN_FILE")
+  if [[ -n $chain && $chain != *"$SELF_NAME"* ]]; then
+    printf '%s' "$input" | bash -c "$chain"
+    exit $?
+  fi
+
+  if command -v jq >/dev/null 2>&1; then
+    printf '%s' "$input" | jq -r '"[\(.model.display_name // "?")] \((.context_window.used_percentage // 0) | floor)% context"' 2>/dev/null && exit 0
+  fi
+  echo
+  exit 0
+}
+
+case $# in
+  0) main ;;
+  1)
+    case $1 in
+      --setup) do_setup ;;
+      --help)
+        usage
+        exit 0
+        ;;
+      *)
+        usage >&2
+        exit 2
+        ;;
+    esac
+    ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac

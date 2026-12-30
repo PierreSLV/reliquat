@@ -1,0 +1,26 @@
+{
+  "models": [
+    {
+      "name": "gemma4:latest",
+      "model": "gemma4:latest",
+      "size": 6000000000,
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "gemma",
+        "families": [
+          "gemma"
+        ]
+      },
+      "expires_at": "2026-01-15T10:35:00.123456+01:00",
+      "size_vram": 6000000000,
+      "context_length": 0,
+      "runner": "llamacpp",
+      "future_field": {
+        "x": 1
+      }
+    }
+  ],
+  "server_note": "hello"
+}

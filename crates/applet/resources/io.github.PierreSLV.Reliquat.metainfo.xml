@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.PierreSLV.Reliquat</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Reliquat</name>
+  <summary>AI quotas and local models in the panel</summary>
+  <summary xml:lang="fr">Quotas IA et modèles locaux dans le panneau</summary>
+  <developer id="io.github.PierreSLV">
+    <name>Pierre SLV</name>
+  </developer>
+  <description>
+    <p>Reliquat shows how much of your AI subscriptions you have used, and when each limit resets, directly in the panel.</p>
+    <p xml:lang="fr">Reliquat affiche dans le panneau la part consommée de vos abonnements IA et la date de renouvellement de chaque limite.</p>
+    <ul>
+      <li>Session and weekly limits for Claude and ChatGPT</li>
+      <li xml:lang="fr">Limites de session et de semaine pour Claude et ChatGPT</li>
+      <li>GitHub Copilot, Antigravity and OpenRouter, if you turn them on</li>
+      <li xml:lang="fr">GitHub Copilot, Antigravity et OpenRouter, si vous les activez</li>
+      <li>Ollama and LM Studio models, with graphics memory use</li>
+      <li xml:lang="fr">Modèles Ollama et LM Studio, avec la mémoire graphique utilisée</li>
+    </ul>
+    <p>Claude limits come from Claude Code and need its status line to be set up once. This project is not affiliated with the services it displays.</p>
+    <p xml:lang="fr">Les limites de Claude viennent de Claude Code et demandent de configurer une fois sa ligne de statut. Ce projet n’est affilié à aucun des services affichés.</p>
+  </description>
+  <launchable type="desktop-id">io.github.PierreSLV.Reliquat.desktop</launchable>
+  <icon type="stock">io.github.PierreSLV.Reliquat</icon>
+  <url type="homepage">https://github.com/PierreSLV/reliquat</url>
+  <url type="bugtracker">https://github.com/PierreSLV/reliquat/issues</url>
+  <provides>
+    <id>com.system76.CosmicApplet</id>
+    <binary>reliquat</binary>
+  </provides>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Claude and ChatGPT limits</caption>
+      <caption xml:lang="fr">Limites de Claude et ChatGPT</caption>
+      <image>https://raw.githubusercontent.com/PierreSLV/reliquat/v0.11.0/docs/screenshots/popup.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Quota and token history</caption>
+      <caption xml:lang="fr">Historique des quotas et des tokens</caption>
+      <image>https://raw.githubusercontent.com/PierreSLV/reliquat/v0.11.0/docs/screenshots/history.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Graphics memory and loaded model</caption>
+      <caption xml:lang="fr">Mémoire graphique et modèle chargé</caption>
+      <image>https://raw.githubusercontent.com/PierreSLV/reliquat/v0.11.0/docs/screenshots/local-ai.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.11.0" date="2026-12-30">
+      <description>
+        <p>New name, and first Flatpak build.</p>
+      </description>
+    </release>
+  </releases>
+</component>

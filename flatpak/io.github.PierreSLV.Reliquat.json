@@ -1,0 +1,52 @@
+{
+  "id": "io.github.PierreSLV.Reliquat",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "26.08",
+  "base": "com.system76.Cosmic.BaseApp",
+  "base-version": "stable",
+  "sdk": "org.freedesktop.Sdk",
+  "sdk-extensions": ["org.freedesktop.Sdk.Extension.rust-stable"],
+  "command": "reliquat",
+  "finish-args": [
+    "--share=ipc",
+    "--share=network",
+    "--socket=wayland",
+    "--filesystem=xdg-config/cosmic:rw",
+    "--talk-name=com.system76.CosmicSettingsDaemon",
+    "--talk-name=com.system76.CosmicSettingsDaemon.*",
+    "--filesystem=~/.claude/projects:ro",
+    "--filesystem=~/.codex/sessions:ro",
+    "--filesystem=xdg-cache/reliquat:create",
+    "--filesystem=xdg-download/Reliquat:create",
+    "--talk-name=org.freedesktop.Flatpak"
+  ],
+  "build-options": {
+    "append-path": "/usr/lib/sdk/rust-stable/bin",
+    "env": {
+      "CARGO_HOME": "/run/build/reliquat/cargo"
+    }
+  },
+  "modules": [
+    {
+      "name": "reliquat",
+      "buildsystem": "simple",
+      "build-commands": [
+        "cargo build --offline --locked --release -p reliquat",
+        "install -Dm0755 target/release/reliquat /app/bin/reliquat",
+        "install -Dm0755 scripts/reliquat-statusline /app/bin/reliquat-statusline",
+        "install -Dm0644 crates/applet/resources/io.github.PierreSLV.Reliquat.desktop -t /app/share/applications",
+        "install -Dm0644 crates/applet/resources/io.github.PierreSLV.Reliquat.metainfo.xml -t /app/share/metainfo",
+        "install -Dm0644 crates/applet/resources/io.github.PierreSLV.Reliquat.svg -t /app/share/icons/hicolor/scalable/apps",
+        "install -Dm0644 LICENSE NOTICE -t /app/share/licenses/io.github.PierreSLV.Reliquat"
+      ],
+      "sources": [
+        {
+          "type": "dir",
+          "path": "..",
+          "skip": ["target", "cleaned", ".git"]
+        },
+        "cargo-sources.json"
+      ]
+    }
+  ]
+}

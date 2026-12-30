@@ -1,0 +1,126 @@
+# Configuration for cargo-deny (https://embarkstudios.github.io/cargo-deny/).
+# Run with: cargo deny check
+
+[advisories]
+# Defaults. The advisory database is downloaded by cargo-deny itself: this is
+# the only network access, and only when the person running the check starts it.
+#
+# Avis « unmaintained » de dépendances transitives de libcosmic/iced (vérifié par
+# `cargo tree -i`), sauf mention contraire. Aucun ne décrit une faille exploitable ici.
+ignore = [
+    { id = "RUSTSEC-2024-0436", reason = "paste : dépendance transitive de libcosmic, non corrigeable ici ; à revoir à la prochaine mise à jour de libcosmic" },
+    { id = "RUSTSEC-2026-0441", reason = "pin-utils : dépendance transitive de libcosmic, non corrigeable ici ; à revoir à la prochaine mise à jour de libcosmic" },
+    { id = "RUSTSEC-2026-0206", reason = "rustybuzz : dépendance transitive de libcosmic, non corrigeable ici ; à revoir à la prochaine mise à jour de libcosmic" },
+    { id = "RUSTSEC-2026-0192", reason = "ttf-parser : dépendance transitive de libcosmic, non corrigeable ici ; à revoir à la prochaine mise à jour de libcosmic" },
+    { id = "RUSTSEC-2026-0371", reason = "zbus_names : dépendance transitive de libcosmic, non corrigeable ici ; à revoir à la prochaine mise à jour de libcosmic" },
+    { id = "RUSTSEC-2026-0370", reason = "zvariant : dépendance transitive de libcosmic, non corrigeable ici ; à revoir à la prochaine mise à jour de libcosmic" },
+    { id = "RUSTSEC-2026-0372", reason = "zvariant_derive : dépendance transitive de libcosmic, non corrigeable ici ; à revoir à la prochaine mise à jour de libcosmic" },
+    { id = "RUSTSEC-2026-0374", reason = "basic-toml : sans mainteneur, sans faille connue ; utilisé à la compilation par i18n-embed-fl, sur nos propres fichiers" },
+    { id = "RUSTSEC-2026-0543", reason = "chrono : sans mainteneur, sans faille connue ; dépendance directe, passage à jiff à prévoir" },
+    { id = "RUSTSEC-2026-0253", reason = "lru : LruCache::pop() avec un Drop qui panique ; cryoglyph n'appelle que pop_lru() avec des clés simples (vérifié dans ses sources)" },
+    { id = "RUSTSEC-2026-0186", reason = "memmap2 0.8 : advise_range et flush_range ; xkbcommon 0.7 n'appelle que map_copy_read_only (vérifié dans ses sources)" },
+]
+
+[licenses]
+# Licenses found in the dependency tree that are compatible with distributing
+# the combined work under GPL-3.0-or-later.
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "CDLA-Permissive-2.0",
+    "GPL-3.0-only",
+    "GPL-3.0-or-later",
+    "ISC",
+    "LGPL-2.1-or-later",
+    "LGPL-3.0-or-later",
+    "MIT",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]
+
+# Preuve : libcosmic @430f3d4 : LICENSE (racine, texte MPL-2.0) + README (Licence: MPL-2.0) ; le Cargo.toml du paquet n'a pas de champ license.
+[[licenses.clarify]]
+crate = "cosmic-config"
+expression = "MPL-2.0"
+license-files = [{ path = "../LICENSE", hash = 0x03306991 }]
+
+# Preuve : libcosmic @430f3d4 : LICENSE (racine, texte MPL-2.0).
+[[licenses.clarify]]
+crate = "cosmic-config-derive"
+expression = "MPL-2.0"
+license-files = [{ path = "../LICENSE", hash = 0x03306991 }]
+
+# Preuve : libcosmic @430f3d4 : LICENSE (racine, texte MPL-2.0) + README.
+[[licenses.clarify]]
+crate = "cosmic-theme"
+expression = "MPL-2.0"
+license-files = [{ path = "../LICENSE", hash = 0x03306991 }]
+
+# Preuve : libcosmic @430f3d4 : le paquet est dans iced/, dont LICENSE est MIT et dont le workspace déclare license = "MIT". Le LICENSE racine est MPL-2.0 : les deux sont autorisés ici ; attribution exacte non tranchée par les sources.
+[[licenses.clarify]]
+crate = "iced_accessibility"
+expression = "MIT"
+license-files = [{ path = "../LICENSE", hash = 0x41c25c64 }]
+
+# Preuve : dbus-settings-bindings @eed01dd : LICENSE.md (racine, texte MPL-2.0) ; les autres paquets du dépôt déclarent MPL-2.0.
+[[licenses.clarify]]
+crate = "cosmic-settings-daemon"
+expression = "MPL-2.0"
+license-files = [{ path = "../LICENSE.md", hash = 0x85a87da9 }]
+
+# Preuve : window_clipboard @f68595e : LICENSE (racine, texte MIT) et license = "MIT" dans le Cargo.toml racine.
+[[licenses.clarify]]
+crate = "dnd@0.1.0"
+expression = "MIT"
+license-files = [{ path = "../LICENSE", hash = 0xceea8e4d }]
+
+# Preuve : window_clipboard @f68595e : LICENSE (racine, texte MIT) et license = "MIT" dans le Cargo.toml racine.
+[[licenses.clarify]]
+crate = "mime@0.1.0"
+expression = "MIT"
+license-files = [{ path = "../LICENSE", hash = 0xceea8e4d }]
+
+# Ces deux paquets de cosmic-panel @3ce6ce1 ne déclarent pas de licence. Le workspace est en
+# GPL-3.0-only et xdg-shell-wrapper-config porte un en-tête MPL-2.0. On retient la lecture la
+# plus stricte, GPL-3.0-only, compatible avec la distribution de l'ensemble sous GPL 3.
+[[licenses.clarify]]
+crate = "cosmic-panel-config"
+expression = "GPL-3.0-only"
+license-files = [{ path = "../LICENSE.md", hash = 0x7b3ac2a3 }]
+
+[[licenses.clarify]]
+crate = "xdg-shell-wrapper-config"
+expression = "GPL-3.0-only"
+license-files = [{ path = "../LICENSE.md", hash = 0x7b3ac2a3 }]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Workspace crates depend on each other through `path`.
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-git = [
+    "https://github.com/iced-rs/cryoglyph.git",
+    "https://github.com/jackpot51/rust-atomicwrites",
+    "https://github.com/pop-os/cosmic-panel",
+    "https://github.com/pop-os/cosmic-protocols",
+    "https://github.com/pop-os/dbus-settings-bindings",
+    "https://github.com/pop-os/freedesktop-icons",
+    "https://github.com/pop-os/libcosmic",
+    "https://github.com/pop-os/libcosmic.git",
+    "https://github.com/pop-os/smithay-clipboard",
+    "https://github.com/pop-os/softbuffer",
+    "https://github.com/pop-os/window_clipboard.git",
+    "https://github.com/pop-os/winit.git",
+    "https://github.com/wash2/accesskit",
+]

@@ -1,0 +1,21 @@
+[package]
+name = "collector"
+description = "Library collecting local AI usage (Ollama, GPU VRAM, Claude Code and Codex logs)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+chrono = { version = "0.4.45", default-features = false, features = ["std", "clock", "serde"] }
+ruzstd = "0.9"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+toml = "0.5"
+toml_edit = "0.25"
+ureq = { version = "3.5.2", default-features = false, features = ["rustls"] }
+
+[dev-dependencies]
+tempfile = "3"

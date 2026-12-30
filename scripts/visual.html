@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reliquat · Contrôles visuels</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e9eeee;background:#111719;font:15px system-ui}
+header,nav,main{max-width:1520px;margin:auto;padding:20px 4vw}header{padding-top:42px}
+h1{font-size:clamp(26px,4vw,40px);margin:8px 0;letter-spacing:-.04em}p{color:#acbdc1;margin:8px 0}
+strong{color:#82d8d1;font-size:13px;letter-spacing:.08em}nav{background:#111719ee;position:sticky;top:0;display:flex;flex-wrap:wrap;align-items:center;gap:14px;border-bottom:1px solid #304045}
+select{font:inherit;background:#253237;color:inherit;padding:8px;border:1px solid #435559;border-radius:8px}input{accent-color:#69d0ca}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,395px),1fr));gap:18px}
+article{background:#1b2529;border-radius:14px;border:1px solid #304045;overflow:hidden}
+article[data-changed="1"]{grid-column:1/-1;border-color:#e4af53}
+section{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;padding:12px}
+h2{font-size:16px;margin:18px 20px 0}figure{margin:0;max-width:100%;text-align:center}
+figcaption{font-size:13px;color:#a6c8c8;margin:0 0 14px}img{max-width:100%;height:auto}output{color:#b4cfce;margin-left:auto}
+</style>
+<header><strong>COSMIC / RELIQUAT</strong><h1>Contrôles visuels</h1>
+<p>@COUNT@ captures · @CHANGED@ · Données simulées · Rendu Iced / Tiny-Skia</p></header>
+<nav><select id="lang" aria-label="Langue"><option value="fr">Français</option><option value="en">Anglais</option></select>
+<select id="theme" aria-label="Thème"><option value="dark">Sombre</option><option value="light">Clair</option></select>
+<label><input id="diff" type="checkbox"> Écarts uniquement</label><output id="count"></output></nav>
+<main>@CARDS@</main>
+<script>
+const find=id=>document.getElementById(id);
+function refresh(){
+  let n=0;
+  for(const card of document.querySelectorAll("article")){
+    const match=card.dataset.group===find("lang").value+"-"+find("theme").value;
+    card.hidden=find("diff").checked?card.dataset.changed!=="1":!match;
+    if(!card.hidden)n++;
+  }
+  find("count").textContent=n+" / @COUNT@";
+}
+find("diff").checked=Boolean(document.querySelector('article[data-changed="1"]'));
+document.querySelector("nav").addEventListener("change",refresh); refresh();
+</script>
+</html>

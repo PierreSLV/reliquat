@@ -1,0 +1,4 @@
+{"timestamp": "2026-01-01T08:00:00.000Z", "type": "session_meta", "payload": {"id": "synthetic", "instructions": "SECRET_CONVERSATION_MARKER"}}
+{"timestamp": "2026-01-01T09:00:00.000Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 1}, "note": "SECRET_CONVERSATION_MARKER"}, "rate_limits": {"limit_id": "codex", "primary": {"used_percent": 12.5, "window_minutes": 300, "resets_at": 1767261600}, "secondary": {"used_percent": 3.0, "window_minutes": 10080, "resets_at": 1767600000}, "credits": null, "plan_type": "plus"}}}
+{"timestamp": "2026-01-01T09:10:00.000Z", "type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 1}, "note": "SECRET_CONVERSATION_MARKER"}, "rate_limits": null}}
+{"timestamp":"2026-01-01T09:20:00.000Z","type":"event_msg","payload":{"type":"token_count","info":null}}

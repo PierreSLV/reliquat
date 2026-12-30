@@ -1,0 +1,4 @@
+{
+  "version": 1,
+  "_comment": "synthétique, d'après la doc, non observé : Claude Code sans rate_limits dans le statusLine (clé API ou version qui ne le fournit pas)"
+}

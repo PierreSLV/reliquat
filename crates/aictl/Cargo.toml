@@ -1,0 +1,13 @@
+[package]
+name = "aictl"
+description = "Command-line tool to inspect the local AI usage collector"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+collector = { path = "../collector" }
+chrono = { version = "0.4.45", default-features = false, features = ["std", "clock", "serde"] }
+serde_json = "1.0.157"

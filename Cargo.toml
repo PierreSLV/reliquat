@@ -1,0 +1,12 @@
+[workspace]
+resolver = "3"
+members = ["crates/collector", "crates/aictl", "crates/applet"]
+# The applet pulls in libcosmic, which is slow to build and needs system
+# libraries. Plain `cargo build` and `cargo test` leave it out.
+default-members = ["crates/collector", "crates/aictl"]
+
+[workspace.package]
+version = "0.11.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/PierreSLV/reliquat"

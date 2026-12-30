@@ -1,0 +1,42 @@
+{
+  "models": [
+    {
+      "name": "gemma4:latest",
+      "model": "gemma4:latest",
+      "size": 6000000000,
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "gemma",
+        "families": [
+          "gemma"
+        ],
+        "parameter_size": "8.0B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-01-15T10:35:00.123456+01:00",
+      "size_vram": 6000000000,
+      "context_length": 4096
+    },
+    {
+      "name": "qwen4:0.5b",
+      "model": "qwen4:0.5b",
+      "size": 500000000,
+      "digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen",
+        "families": [
+          "qwen"
+        ],
+        "parameter_size": "0.5B",
+        "quantization_level": "Q8_0"
+      },
+      "expires_at": "2026-01-15T09:35:00.5-07:00",
+      "size_vram": 0,
+      "context_length": 2048
+    }
+  ]
+}

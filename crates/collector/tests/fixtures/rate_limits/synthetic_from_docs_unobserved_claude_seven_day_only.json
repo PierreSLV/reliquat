@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "_comment": "synthétique, d'après la doc, non observé : Claude Code, seulement seven_day",
+  "seven_day": {
+    "used_percentage": 12.0,
+    "resets_at": 1768737600,
+    "captured_at": 1768478280
+  }
+}

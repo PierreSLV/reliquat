@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "five_hour": { "used_percentage": 60, "resets_at": 1768482000, "captured_at": 1768467600 },
+  "seven_day": { "used_percentage": 30, "resets_at": 1768737600, "captured_at": 1768467600 }
+}

@@ -1,0 +1,23 @@
+{
+  "models": [
+    {
+      "name": "gemma4:latest",
+      "model": "gemma4:latest",
+      "size": 6000000000,
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "gemma",
+        "families": [
+          "gemma"
+        ],
+        "parameter_size": "8.0B",
+        "quantization_level": "Q4_K_M"
+      },
+      "expires_at": "2026-01-15T10:35:00.123456+01:00",
+      "size_vram": 6000000000,
+      "context_length": 4096
+    }
+  ]
+}

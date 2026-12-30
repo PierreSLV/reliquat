@@ -1,0 +1,9 @@
+[providers]
+claude = true
+future_option = "x"
+
+[ui]
+theme = "dark"
+
+[other]
+value = 3

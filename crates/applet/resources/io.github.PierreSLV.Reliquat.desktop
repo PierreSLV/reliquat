@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=Reliquat
+Comment=AI quotas and local models
+Comment[fr]=Quotas IA et modèles locaux
+Type=Application
+Icon=io.github.PierreSLV.Reliquat
+Exec=reliquat
+Terminal=false
+Categories=COSMIC;
+Keywords=COSMIC;AI;Quota;ChatGPT;Codex;Ollama;GPU;VRAM;Claude;
+NoDisplay=true
+X-CosmicApplet=true
+X-CosmicHoverPopup=Auto
